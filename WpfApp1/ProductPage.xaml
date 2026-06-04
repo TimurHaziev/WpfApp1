@@ -12,6 +12,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="80"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="30"/>
         </Grid.RowDefinitions>
 
         <WrapPanel>
@@ -50,8 +51,9 @@
             </ComboBox>
         </WrapPanel>
 
-        
 
+        <Button Grid.Row="2" Height="20" Width="60" HorizontalAlignment="Right" Margin="5" VerticalAlignment="Bottom" Content="Добавить" Background="#4B0082" Click="AddBtn_Click"  Name="AddBtn"/>
+        
         <ListView Grid.Row="1" Name="ProductListView">
             <ListView.ItemTemplate>
                 <DataTemplate>
@@ -70,6 +72,8 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
 
+                        <Button Name="EditBtn" Content="Редактировать" Width="120" Height="20" Click="EditBtn_Click"  Grid.Column="2" VerticalAlignment="Bottom" Grid.Row="3" Background="#4B0082"/>
+                        
                         <Image Grid.Column="0" Grid.RowSpan="6" Stretch="Uniform">
                             <Image.Source>
                                 <Binding Path="Photo">
@@ -96,8 +100,10 @@
                             <TextBlock Text="{Binding Unit}"/>
                         </StackPanel>
 
-                        <TextBlock Text="{Binding Discount, StringFormat= Скидка: {0}%}" Grid.Column="2" FontSize="20" Grid.RowSpan="6" Grid.Row="1"/>
+                        <TextBlock Text="{Binding Discount, StringFormat= Скидка: {0}%}" Grid.Column="2" FontSize="20"  Grid.Row="1"/>
 
+                        
+                        
                     </Grid>
                 </DataTemplate>
             </ListView.ItemTemplate>
